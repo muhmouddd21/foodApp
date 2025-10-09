@@ -1,4 +1,6 @@
-import { Environments } from "@/constants/enums";
+import { Environments, Routes,Pages } from "@/constants/enums";
+import { db } from "@/lib/prisma";
+import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { type NextAuthOptions } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 
@@ -28,7 +30,12 @@ export const authOptions:NextAuthOptions ={
     }
     )
 
-    ]
+    ],
+    adapter:PrismaAdapter(db),
+    pages:{
+        signIn:`/${Routes.AUTH}/${Pages.LOGIN}`
+        
+    }
 
     
 }
